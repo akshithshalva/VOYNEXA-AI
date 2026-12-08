@@ -1,0 +1,24 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - ./backend/.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - tripmind_data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:///./data/tripmind.db
+      - DATABASE_PATH=/app/data/tripmind.db
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+volumes:
+  tripmind_data:

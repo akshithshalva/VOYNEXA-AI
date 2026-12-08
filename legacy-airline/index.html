@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IndiGo Airline Reservation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Login Page -->
+  <div id="loginPage" class="page active">
+    <h2>Login to IndiGo Airlines</h2>
+    <input type="text" id="username" placeholder="Username (admin)">
+    <input type="password" id="password" placeholder="Password (1234)">
+    <button onclick="login()">Login</button>
+    <p class="error" id="loginError"></p>
+  </div>
+
+  <!-- Main Menu -->
+  <div id="mainMenu" class="page">
+    <h2>Main Menu</h2>
+    <button onclick="showPage('domesticPage')">Reserve Domestic Ticket</button>
+    <button onclick="showPage('internationalPage')">Reserve International Ticket</button>
+    <button onclick="showPage('viewFlightsPage')">View Flight Details</button>
+    <button onclick="exitSystem()">Exit</button>
+  </div>
+
+  <!-- Domestic Reservation -->
+  <div id="domesticPage" class="page">
+    <h2>Domestic Reservation</h2>
+    <input type="text" id="domesticName" placeholder="Enter Your Name">
+    <input type="text" id="domesticId" placeholder="Enter Aadhar Number">
+    <select id="domesticFlightSelect"></select>
+    <button onclick="confirmTicket('domestic')">Confirm</button>
+    <button onclick="showPage('mainMenu')">Back</button>
+  </div>
+
+  <!-- International Reservation -->
+  <div id="internationalPage" class="page">
+    <h2>International Reservation</h2>
+    <input type="text" id="internationalName" placeholder="Enter Your Name">
+    <input type="text" id="internationalId" placeholder="Enter Passport Number">
+    <select id="internationalFlightSelect"></select>
+    <button onclick="confirmTicket('international')">Confirm</button>
+    <button onclick="showPage('mainMenu')">Back</button>
+  </div>
+
+  <!-- View Flights -->
+  <div id="viewFlightsPage" class="page">
+    <h2>Available Flights</h2>
+    <div id="flightList"></div>
+    <button onclick="showPage('mainMenu')">Back</button>
+  </div>
+
+  <!-- Ticket Confirmation -->
+  <div id="ticketPage" class="page">
+    <h2>Ticket Confirmation</h2>
+    <div class="ticket-box" id="ticketInfo"></div>
+    <button onclick="showPage('mainMenu')">Return to Main Menu</button>
+  </div>
+
+  <script src="script.js"> /* JavaScript comes here */ </script>
+</body>
+</html>

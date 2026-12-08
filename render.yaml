@@ -1,0 +1,56 @@
+services:
+  - type: web
+    name: voynexa-ai-saas
+    runtime: docker
+    plan: 0.5c-512mb
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health/ready
+    preDeployCommand: python -m alembic upgrade head
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tripmind-postgres
+          property: connectionString
+      - key: SESSION_SECRET_KEY
+        generateValue: true
+      - key: REQUIRE_AUTH
+        value: true
+      - key: SECURE_COOKIES
+        value: true
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URI
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: DUFFEL_ACCESS_TOKEN
+        sync: false
+      - key: DUFFEL_ENVIRONMENT
+        value: test
+      - key: GEOAPIFY_API_KEY
+        sync: false
+      - key: AMADEUS_CLIENT_ID
+        sync: false
+      - key: AMADEUS_CLIENT_SECRET
+        sync: false
+      - key: AMADEUS_ENVIRONMENT
+        value: test
+      - key: PAYMENT_MODE
+        value: sandbox_only
+      - key: TRANSACTION_ENVIRONMENT
+        value: sandbox
+databases:
+  - name: tripmind-postgres
+    plan: 0.5c-1g
