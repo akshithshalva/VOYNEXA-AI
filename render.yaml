@@ -54,3 +54,9 @@ services:
 databases:
   - name: tripmind-postgres
     plan: 0.5c-1g
+services:
+  - type: web
+    name: voynexa-ai-saas
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
