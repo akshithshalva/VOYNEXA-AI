@@ -30,9 +30,13 @@ logger = logging.getLogger("voynexa.api")
 async def lifespan(_: FastAPI):
     configuration_errors = settings.production_configuration_errors()
     if configuration_errors:
-        raise RuntimeError("Invalid production configuration: " + "; ".join(configuration_errors))
-    if settings.app_env != "production":
-        init_db()
+        raise RuntimeError(
+            "Invalid production configuration: " + "; ".join(configuration_errors)
+        )
+
+    # Run pending Alembic migrations before accepting requests.
+    init_db()
+
     yield
 
 app=FastAPI(
