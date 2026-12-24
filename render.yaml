@@ -3,11 +3,10 @@ services:
   - type: web
     name: voynexa-ai-saas
     runtime: docker
-    plan: 0.5c-512mb
+    plan: free
     dockerfilePath: ./backend/Dockerfile
     dockerContext: .
     healthCheckPath: /api/health/ready
-    preDeployCommand: python -m alembic upgrade head
     autoDeployTrigger: checksPass
     envVars:
       - key: APP_ENV
@@ -55,4 +54,4 @@ services:
 
 databases:
   - name: tripmind-postgres
-    plan: 0.5c-1g
+    plan: free
