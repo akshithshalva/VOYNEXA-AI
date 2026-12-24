@@ -1,3 +1,4 @@
+
 services:
   - type: web
     name: voynexa-ai-saas
@@ -51,12 +52,7 @@ services:
         value: sandbox_only
       - key: TRANSACTION_ENVIRONMENT
         value: sandbox
+
 databases:
   - name: tripmind-postgres
     plan: 0.5c-1g
-services:
-  - type: web
-    name: voynexa-ai-saas
-    runtime: docker
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: .
